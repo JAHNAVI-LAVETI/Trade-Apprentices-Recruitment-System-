@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BHEL Apprentice Login</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f0f4f7;
+      overflow: hidden;
+    }
+
+    .container {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      padding: 10px 30px;
+      background-color: #ffffff;
+      border-bottom: 2px solid #003366;
+      flex-shrink: 0;
+    }
+
+    .logo {
+      height: 80px;
+      margin-right: 20px;
+    }
+
+    .title h2 {
+      margin: 0;
+      font-size: 20px;
+      color: #003366;
+    }
+
+    .title p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .main {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .main h3 {
+      color: red;
+      margin-bottom: 5px;
+      font-size: 18px;
+    }
+
+    .main h2 {
+      color: #003366;
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    .login-box {
+      background-color: white;
+      padding: 25px 35px;
+      border: 1px solid #aaa;
+      box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+      text-align: left;
+      width: 300px;
+      border-radius: 4px;
+    }
+
+    .login-box h3 {
+      margin-bottom: 20px;
+      text-align: center;
+      color: #003366;
+    }
+
+    .login-box label {
+      display: block;
+      margin: 10px 0 5px;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .input-container {
+      position: relative;
+    }
+
+    .login-box input[type="text"],
+    .login-box input[type="password"] {
+      width: 100%;
+      padding: 8px 35px 8px 8px;
+      margin-bottom: 25px;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    .eye-icon {
+      position: absolute;
+      top: 30%;
+      right: 10px;
+      transform: translateY(-50%);
+      cursor: pointer;
+      width: 20px;
+      height: 20px;
+    }
+
+    .login-box input[type="submit"] {
+      width: 70%;
+      padding: 10px;
+      background-color: #003366;
+      color: white;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+      margin-top: 15px;
+      margin-left: 50px;
+    }
+
+    .login-box input[type="submit"]:hover {
+      background-color: #002244;
+    }
+
+    .forgot-password {
+      text-align: right;
+      margin-top: -10px;
+      margin-bottom: 15px;
+    }
+
+    .forgot-password a {
+      font-size: 13px;
+      color: #003366;
+      text-decoration: none;
+    }
+
+    .forgot-password a:hover {
+      text-decoration: underline;
+    }
+
+    .footer {
+      flex-shrink: 0;
+      text-align: center;
+      padding: 10px;
+      font-size: 12px;
+      background-color: #f0f4f7;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/BHEL_logo.svg/1246px-BHEL_logo.svg.png" alt="BHEL Logo" class="logo">
+      <div class="title">
+        <h2>BHARAT HEAVY ELECTRICALS LIMITED</h2>
+        <p>HPEP, Ramachandrapuram, Hyderabad – 502 032</p>
+      </div>
+    </div>
+
+    <div class="main">
+      <h3>HUMAN RESOURCE MANAGEMENT</h3>
+      <h2>ENGAGEMENT OF TRADE APPRENTICES 2024-25</h2>
+
+      <div class="login-box">
+        <h3>Login</h3>
+        <form id="loginForm">
+          <label for="registration">Apprentice Registration No.</label>
+          <input type="text" id="registration" name="registration" required>
+
+          <label for="password">Password</label>
+          <div class="input-container">
+            <input type="password" id="password" name="password" required>
+            <img src="https://img.icons8.com/ios-glyphs/30/000000/visible.png" alt="Show" class="eye-icon" onclick="togglePassword()" id="toggleIcon">
+          </div>
+
+          <div class="forgot-password">
+            <a href="change_password.html">Forgot Password?</a>
+          </div>
+
+          <input type="submit" value="Login">
+        </form>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>Best viewed in IE10 and above/Chrome (latest version)</p>
+      <p>Designed, Developed and Maintained by Digital Transformation Group, BHEL RC Puram, Hyderabad</p>
+    </div>
+  </div>
+
+  <script>
+    function togglePassword() {
+      const pw = document.getElementById("password");
+      const icon = document.getElementById("toggleIcon");
+      if (pw.type === "password") {
+        pw.type = "text";
+        icon.src = "https://img.icons8.com/ios-glyphs/30/000000/invisible.png";
+      } else {
+        pw.type = "password";
+        icon.src = "https://img.icons8.com/ios-glyphs/30/000000/visible.png";
+      }
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const registration = document.getElementById("registration").value;
+      const password = document.getElementById("password").value;
+
+      fetch("http://localhost:8080/appform-backend-1.0-SNAPSHOT/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: `registration=${encodeURIComponent(registration)}&password=${encodeURIComponent(password)}`
+      })
+      .then(response => response.text())
+      .then(data => {
+        if (data.includes("Login successful")) {
+          alert("Login successful!");
+          window.location.href = "app_form.html"; 
+        } else {
+          alert("Invalid credentials. Please try again.");
+        }
+      })
+      .catch(error => {
+        console.error("Error:", error);
+        alert("An error occurred during login.");
+      });
+    });
+  </script>
+</body>
+</html>

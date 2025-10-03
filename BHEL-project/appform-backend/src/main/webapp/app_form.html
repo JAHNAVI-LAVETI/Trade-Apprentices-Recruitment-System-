@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>BHEL Trade Apprentices Application</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e6e6e6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background-color: white;
+            padding: 10px;
+            border-bottom: 2px solid red;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: red;
+            font-size: 20px;
+            margin: 5px;
+        }
+
+        .menu-bar {
+            background-color: #003366;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 10px 20px;
+            flex-wrap: wrap;
+        }
+
+        .menu-bar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .menu-bar a:hover {
+            color: #ffcc00;
+        }
+
+        .form-container {
+            background-color: white;
+            margin: 20px auto;
+            width: 95%;
+            padding: 20px;
+            box-shadow: 0 0 5px #ccc;
+        }
+
+        h2 {
+            background-color: #003366;
+            color: white;
+            padding: 10px;
+            font-size: 18px;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 5px;
+            margin-top: 5px;
+            border: 1px solid #999;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .file-inputs,
+        .declaration,
+        .note {
+            grid-column: span 2;
+            margin-top: 20px;
+        }
+
+        .footer-note {
+            font-size: 12px;
+            color: #333;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .note {
+            font-size: 12px;
+            color: red;
+        }
+
+        button[type="submit"] {
+            padding: 10px 20px;
+            background-color: #003366;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #002244;
+        }
+
+        .declaration {
+            display: flex;
+            align-items: flex-start;
+            grid-column: span 2;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+
+        .declaration input[type="checkbox"] {
+            margin-right: 5px;
+            margin-top: 0px;
+            transform: scale(1.2);
+        }
+
+        .declaration-text {
+            line-height: 1.5;
+        }
+    </style>
+    <script>
+        const stateDistrictMap = {
+        'Andhra Pradesh': ['Anantapur', 'Chittoor', 'Guntur', 'Kadapa', 'Kurnool', 'Nellore', 'Prakasam', 'Srikakulam', 'Visakhapatnam', 'Vizianagaram', 'West Godavari', 'East Godavari'],
+        'Arunachal Pradesh': ['Itanagar'],
+        'Assam': ['Guwahati', 'Dibrugarh', 'Silchar'],
+        'Bihar': ['Patna', 'Gaya', 'Bhagalpur'],
+        'Chhattisgarh': ['Raipur', 'Bilaspur', 'Durg'],
+        'Goa': ['North Goa', 'South Goa'],
+        'Gujarat': ['Ahmedabad', 'Surat', 'Vadodara'],
+        'Haryana': ['Gurgaon', 'Faridabad', 'Panipat'],
+        'Himachal Pradesh': ['Shimla', 'Kangra', 'Mandi'],
+        'Jharkhand': ['Ranchi', 'Jamshedpur', 'Dhanbad'],
+        'Karnataka': ['Bagalkot', 'Bangalore Rural', 'Bangalore Urban', 'Belgaum', 'Bellary', 'Bidar', 'Bijapur', 'Chamarajanagar', 'Chikballapur', 'Chikkamagaluru'],
+        'Kerala': ['Thiruvananthapuram', 'Kochi', 'Kozhikode'],
+        'Madhya Pradesh': ['Bhopal', 'Indore', 'Jabalpur'],
+        'Maharashtra': ['Ahmednagar', 'Akola', 'Amravati', 'Aurangabad', 'Beed', 'Bhandara', 'Buldhana', 'Chandrapur', 'Dhule', 'Gadchiroli'],
+        'Manipur': ['Imphal East', 'Imphal West'],
+        'Meghalaya': ['Shillong'],
+        'Mizoram': ['Aizawl'],
+        'Nagaland': ['Kohima', 'Dimapur'],
+        'Odisha': ['Bhubaneswar', 'Cuttack', 'Sambalpur'],
+        'Punjab': ['Amritsar', 'Ludhiana', 'Jalandhar'],
+        'Rajasthan': ['Jaipur', 'Jodhpur', 'Udaipur'],
+        'Sikkim': ['Gangtok'],
+        'Tamil Nadu': ['Chennai', 'Coimbatore', 'Cuddalore', 'Dharmapuri', 'Dindigul', 'Erode', 'Kanchipuram', 'Kanyakumari', 'Karur', 'Madurai'],
+        'Telangana': ['Adilabad', 'Hyderabad', 'Karimnagar', 'Khammam', 'Mahbubnagar', 'Medak', 'Nalgonda', 'Nizamabad', 'Rangareddy', 'Warangal'],
+        'Tripura': ['Agartala'],
+        'Uttar Pradesh': ['Lucknow', 'Kanpur', 'Varanasi'],
+        'Uttarakhand': ['Dehradun', 'Haridwar', 'Nainital'],
+        'West Bengal': ['Kolkata', 'Howrah', 'Durgapur']
+    };
+
+    function updateDistrict() {
+        const state = document.getElementById('stateSelect').value;
+        const districtSelect = document.getElementById('districtSelect');
+        districtSelect.innerHTML = '';
+
+        const districts = stateDistrictMap[state];
+        if (!districts) {
+            const opt = document.createElement('option');
+            opt.textContent = '--Districts not available--';
+            opt.disabled = true;
+            districtSelect.appendChild(opt);
+            return;
+        }
+
+        districts.forEach(d => {
+            const opt = document.createElement('option');
+            opt.value = d;
+            opt.textContent = d;
+            districtSelect.appendChild(opt);
+        });
+    }
+
+        function validateFileInput(inputElement) {
+            const file = inputElement.files[0];
+            const allowedTypes = ['application/pdf', 'image/jpeg'];
+            const maxSize = 500 * 1024;
+
+            if (file) {
+                if (!allowedTypes.includes(file.type)) {
+                    alert('Invalid file type. Please upload a PDF or JPG image.');
+                    inputElement.value = '';
+                    return false;
+                }
+
+                if (file.size > maxSize) {
+                    alert('File size exceeds the 500KB limit. Please upload a smaller file.');
+                    inputElement.value = '';
+                    return false;
+                }
+            }
+            return true;
+        }
+    </script>
+</head>
+
+<body>
+    <div class="header">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/BHEL_logo.svg/1246px-BHEL_logo.svg.png" alt="BHEL Logo" height="50">
+        <h1>HUMAN RESOURCE MANAGEMENT<br>ENGAGEMENT OF TRADE APPRENTICES 2022-23</h1>
+    </div>
+
+    <div class="menu-bar">
+        <a href="#">Home</a>
+        <a href="change_password.html">Change Password</a>
+        <a href="login.html">Logout</a>
+    </div>
+
+    <div class="form-container">
+        <h2>Application Form</h2>
+        <form id="apprentice_form" method="post" enctype="multipart/form-data" action="/appform-backend-1.0-SNAPSHOT/TradeApprenticeApplicationServlet">
+            <div><label>Apprentice Registration No.</label><input type="text" name="apprentice_registration_no"></div>
+            <div><label>DOB AS PER SSC *</label><input type="date" name="dob"></div>
+            <div><label>NAME AS PER SSC *</label><input type="text" name="name_as_per_ssc"></div>
+            <div><label>GENDER *</label>
+                <select name="gender">
+                    <option>--Select Gender--</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                </select>
+            </div>
+            <div><label>FATHER NAME AS PER SSC *</label><input type="text" name="father_name_as_per_ssc"></div>
+            <div><label>CATEGORY *</label>
+                <select name="category">
+                    <option>--Select Category--</option>
+                    <option>SC</option>
+                    <option>ST</option>
+                    <option>OBC</option>
+                    <option>GEN</option>
+                </select>
+            </div>
+            <div><label>MOTHER NAME *</label><input type="text" name="mother_name"></div>
+            <div><label>PH (LOCOMOTOR/VH/HH) *</label>
+                <select name="ph">
+                    <option>No</option>
+                    <option>Yes</option>
+                </select>
+            </div>
+            <div><label>EMPLOYEE WARD/SPOUSE/EX-EMPLOYEE *</label>
+                <select name="employee_ward_spouse_ex_employee">
+                    <option>No</option>
+                    <option>Yes</option>
+                </select>
+            </div>
+            <div><label>NCVT/SCVT *</label>
+                <select name="ncvt_scvt">
+                    <option>--Select--</option>
+                    <option>NCVT</option>
+                    <option>SCVT</option>
+                </select>
+            </div>
+            <div><label>SSC INSTITUTE NAME *</label><input type="text" name="ssc_institute_name"></div>
+            <div><label>SSC INSTITUTE STATE *</label>
+                <select id="stateSelect" onchange="updateDistrict()" name="ssc_institute_state">
+                    <option>--Select--</option>
+                    <option>Andhra Pradesh</option>
+                    <option>Arunachal Pradesh</option>
+                    <option>Assam</option>
+                    <option>Bihar</option>
+                    <option>Chhattisgarh</option>
+                    <option>Goa</option>
+                    <option>Gujarat</option>
+                    <option>Haryana</option>
+                    <option>Himachal Pradesh</option>
+                    <option>Jharkhand</option>
+                    <option>Karnataka</option>
+                    <option>Kerala</option>
+                    <option>Madhya Pradesh</option>
+                    <option>Maharashtra</option>
+                    <option>Manipur</option>
+                    <option>Meghalaya</option>
+                    <option>Mizoram</option>
+                    <option>Nagaland</option>
+                    <option>Odisha</option>
+                    <option>Punjab</option>
+                    <option>Rajasthan</option>
+                    <option>Sikkim</option>
+                    <option>Tamil Nadu</option>
+                    <option>Telangana</option>
+                    <option>Tripura</option>
+                    <option>Uttar Pradesh</option>
+                    <option>Uttarakhand</option>
+                    <option>West Bengal</option>
+                </select>
+            </div>
+            <div><label>SSC INSTITUTE DISTRICT *</label>
+                <select id="districtSelect" name="ssc_institute_district">
+                    <option>--Select District--</option>
+                </select>
+            </div>
+            <div><label>CGPA IN SSC *</label><input type="text" name="cgpa_in_ssc"></div>
+            <div><label>MAXIMUM MARKS OF SSC *</label><input type="text" name="max_marks_of_ssc"></div>
+            <div><label>TOTAL MARKS SECURED IN SSC *</label><input type="text" name="total_marks_secured_in_ssc"></div>
+            <div><label>PERCENTAGE OF MARKS OF SSC *</label><input type="text" name="percentage_of_marks_of_ssc"></div>
+            <div class="full-width"><label>CORRESPONDENCE ADDRESS *</label><input type="text" name="correspondence_address"></div>
+            <div><label>PINCODE *</label><input type="text" name="pincode"></div>
+            <div><label>MOBILE NO. *</label><input type="text" name="mobile_no"></div>
+            <div><label>EMAIL ID</label><input type="email" name="email_id"></div>
+
+            <div class="file-inputs">
+                <label>SSC Certificate (.pdf): <input type="file" id="sscCertificate" accept="application/pdf" name="sscCertificate" required></label><br>
+                <label>ITI NCVT Certificate & Consolidated Mark Sheet (.pdf): <input type="file" id="itiCertificate" accept="application/pdf" name="itiCertificate" required></label><br>
+                <label>Upload Photo (.jpg): <input type="file" id="photo" accept="image/jpeg" name="photo" required></label><br>
+                <label>Upload Signature: <input type="file" id="signature" accept="image/jpeg" name="signature" required></label><br>
+                <label>Domicile Certificate: <input type="file" id="domicileCertificate" accept="application/pdf" name="domicileCertificate" required></label>
+            </div>
+
+            <div class="declaration">
+                <input type="checkbox" id="declarationCheckbox" name="declarationCheckbox" required>
+                <label for="declarationCheckbox" class="declaration-text">
+                    I hereby declare that the information furnished above are true, complete and correct to the best of my knowledge and belief.
+                    I understand that in the event of any particulars or information given above being found false or incorrect, or if at any stage
+                    it is found that I do not possess the prescribed qualification, my candidature will be rejected ab initio and I will not have
+                    any right/claim for the apprenticeship.
+                </label>
+            </div>
+
+            <div class="note">
+                Note: File size cannot be more than 500KB. All fields marked with * are mandatory.
+            </div>
+
+            <div class="full-width" style="text-align: center; margin-top: 20px;">
+                <button type="submit">Submit</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="responseMessage" style="
+    display: none;
+    margin-top: 20px;
+    color: green;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 18px;
+    text-align: center;
+    font-weight: bold;
+"></div>
+
+    <div class="footer-note">
+        Best viewed in IE10 and above/Chrome (latest version)<br>
+        Designed, Developed and Maintained by Digital Transformation Group, BHEL RC Puram, Hyderabad
+    </div>
+
+    <script>
+function validateFileInput(inputElement) {
+    const file = inputElement.files[0];
+    const allowedTypes = ['application/pdf', 'image/jpeg'];
+    const maxSize = 500 * 1024;
+
+    if (file) {
+        if (!allowedTypes.includes(file.type)) {
+            alert('Invalid file type. Please upload a PDF or JPG image.');
+            inputElement.value = '';
+            return false;
+        }
+
+        if (file.size > maxSize) {
+            alert('File size exceeds the 500KB limit. Please upload a smaller file.');
+            inputElement.value = '';
+            return false;
+        }
+    }
+    return true;
+}
+
+function validateAllFiles() {
+  const fileIds = ['sscCertificate', 'itiCertificate', 'photo', 'signature', 'domicileCertificate'];
+  for(let id of fileIds) {
+    const input = document.getElementById(id);
+    if(!validateFileInput(input)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+document.getElementById('apprentice_form').addEventListener('submit', function(e) {
+    e.preventDefault(); 
+
+    const form = e.target;
+    const formData = new FormData(form);
+
+    fetch(form.action, {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.text()) 
+    .then(data => {
+        const messageDiv = document.getElementById('responseMessage');
+        messageDiv.textContent = data;
+        messageDiv.style.display = 'block';
+    })
+    .catch(error => {
+        console.error('Error:', error);
+    });
+});
+
+  function prefillForm(apprentice_registration_no) {
+    fetch('/appform-backend-1.0-SNAPSHOT/prefillForm')
+      .then(response => {
+        if (!response.ok) throw new Error("Data not found");
+        return response.json();
+      })
+      .then(data => {
+        for (const key in data) {
+          const field = document.querySelector(`[name="${key}"]`);
+          if (field) {
+            field.value = data[key];
+          }
+        }
+      })
+      .catch(error => {
+        console.error("Prefill error:", error);
+      });
+  }
+
+  window.onload = function () {
+    prefillForm();
+  };
+</script>
+
+
+</body>
+
+</html>
